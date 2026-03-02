@@ -1,0 +1,37 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["verdict", "summary", "blocking_issues", "non_blocking_issues", "suggested_tests", "risk_notes"],
+  "properties": {
+    "verdict": { "type": "string", "enum": ["PASS", "NEEDS_FIXES"] },
+    "summary": { "type": "string" },
+    "blocking_issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "details", "files"],
+        "properties": {
+          "title": { "type": "string" },
+          "details": { "type": "string" },
+          "files": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "non_blocking_issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "details", "files"],
+        "properties": {
+          "title": { "type": "string" },
+          "details": { "type": "string" },
+          "files": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "suggested_tests": { "type": "array", "items": { "type": "string" } },
+    "risk_notes": { "type": "array", "items": { "type": "string" } }
+  }
+}
